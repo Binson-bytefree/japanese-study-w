@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本語学習 - 日语学习中心</title>
+<style>
+/* ========== 主题变量 ========== */
+:root{
+  --shu:#d4493f;          /* 朱色 */
+  --shu-light:#e0654e;
+  --sumi:#2c2c2c;         /* 墨色 */
+  --washi:#f7f3ed;        /* 和纸色 */
+  --ai:#1a3a5c;           /* 靛蓝 */
+  --gold:#c9a14a;
+  --green:#4a8b5c;
+  --bg:#f5f1ea;
+  --card:#ffffff;
+  --border:#e0d9cd;
+  --text:#2c2c2c;
+  --muted:#8a8278;
+  --radius:14px;
+  --shadow:0 2px 12px rgba(44,44,44,.07);
+  --shadow-hover:0 6px 24px rgba(44,44,44,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Hiragino Sans","Yu Gothic","Meiryo","Microsoft YaHei",sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+  min-height:100vh;
+}
+
+/* ========== 顶部导航 ========== */
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+  box-shadow:0 1px 8px rgba(0,0,0,.04);
+}
+.nav-wrap{
+  max-width:1200px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 28px;
+}
+.logo{
+  display:flex;align-items:center;gap:10px;
+  font-size:20px;font-weight:700;color:var(--sumi);
+  cursor:pointer;user-select:none;
+}
+.logo .seal{
+  width:38px;height:38px;border-radius:8px;
+  background:var(--shu);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;font-weight:700;
+  box-shadow:0 2px 8px rgba(212,73,63,.3);
+}
+nav ul{display:flex;list-style:none;gap:4px;flex-wrap:wrap}
+nav ul li a{
+  display:block;padding:8px 16px;border-radius:8px;
+  text-decoration:none;color:var(--muted);font-size:14px;font-weight:500;
+  transition:all .2s;cursor:pointer;
+}
+nav ul li a:hover{background:var(--washi);color:var(--sumi)}
+nav ul li a.active{background:var(--shu);color:#fff}
+
+/* ========== 主容器 ========== */
+main{max-width:1200px;margin:0 auto;padding:32px 28px 80px}
+.module{display:none;animation:fade .4s ease}
+.module.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ========== 通用标题 ========== */
+.module-title{
+  font-size:28px;font-weight:700;color:var(--sumi);
+  margin-bottom:6px;display:flex;align-items:center;gap:12px;
+}
+.module-title .icon{
+  width:44px;height:44px;border-radius:10px;
+  background:var(--shu);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:22px;
+}
+.module-sub{color:var(--muted);font-size:15px;margin-bottom:28px}
+
+/* ========== 仪表盘 ========== */
+.dash-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:32px}
+.stat-card{
+  background:var(--card);border-radius:var(--radius);padding:22px;
+  box-shadow:var(--shadow);border:1px solid var(--border);
+  display:flex;flex-direction:column;gap:8px;
+}
+.stat-card .label{font-size:13px;color:var(--muted)}
+.stat-card .num{font-size:32px;font-weight:700;color:var(--sumi)}
+.stat-card .num small{font-size:16px;color:var(--muted);font-weight:400}
+.stat-card .bar{height:6px;background:var(--washi);border-radius:3px;overflow:hidden;margin-top:4px}
+.stat-card .bar span{display:block;height:100%;background:var(--shu);border-radius:3px;transition:width .6s}
+
+.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.quick-card{
+  background:var(--card);border-radius:var(--radius);padding:28px;
+  box-shadow:var(--shadow);border:1px solid var(--border);
+  cursor:pointer;transition:all .25s;text-align:center;
+}
+.quick-card:hover{box-shadow:var(--shadow-hover);transform:translateY(-3px);border-color:var(--shu)}
+.quick-card .qi{font-size:40px;margin-bottom:12px}
+.quick-card .qt{font-size:17px;font-weight:600;color:var(--sumi)}
+.quick-card .qd{font-size:13px;color:var(--muted);margin-top:4px}
+
+.streak-banner{
+  background:linear-gradient(135deg,var(--shu),var(--shu-light));
+  color:#fff;border-radius:var(--radius);padding:28px 32px;margin-bottom:32px;
+  display:flex;align-items:center;justify-content:space-between;box-shadow:0 4px 16px rgba(212,73,63,.25);
+}
+.streak-banner .sb-left h3{font-size:22px;margin-bottom:4px}
+.streak-banner .sb-left p{opacity:.9;font-size:14px}
+.streak-banner .sb-right{font-size:48px;font-weight:800;text-align:center}
+.streak-banner .sb-right small{display:block;font-size:13px;font-weight:400;opacity:.9}
+
+/* ========== 五十音图 ========== */
+.kana-tabs{display:flex;gap:8px;margin-bottom:20px}
+.kana-tabs button{
+  padding:8px 20px;border:1px solid var(--border);background:var(--card);
+  border-radius:8px;cursor:pointer;font-size:14px;font-weight:500;color:var(--muted);
+  transition:all .2s;
+}
+.kana-tabs button.active{background:var(--shu);color:#fff;border-color:var(--shu)}
+.kana-controls{display:flex;gap:12px;margin-bottom:20px;align-items:center}
+.kana-controls label{font-size:14px;color:var(--muted);display:flex;align-items:center;gap:6px;cursor:pointer}
+.kana-controls input[type=checkbox]{width:18px;height:18px;accent-color:var(--shu)}
+
+.kana-table{
+  display:grid;gap:6px;margin-bottom:32px;
+}
+.kana-cell{
+  background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:14px 8px;text-align:center;cursor:pointer;transition:all .2s;
+  position:relative;min-height:96px;display:flex;flex-direction:column;justify-content:center;
+}
+.kana-cell:hover{box-shadow:var(--shadow-hover);transform:translateY(-2px);border-color:var(--shu)}
+.kana-cell.mastered{background:linear-gradient(135deg,#e8f5e9,#f1f8f3);border-color:var(--green)}
+.kana-cell.mastered::after{content:"✓";position:absolute;top:6px;right:8px;color:var(--green);font-size:14px;font-weight:700}
+.kana-cell .kc-main{font-size:30px;font-weight:600;color:var(--sumi);line-height:1.1}
+.kana-cell .kc-sub{font-size:12px;color:var(--muted);margin-top:4px;letter-spacing:1px}
+.kana-cell.empty{background:transparent;border:none;cursor:default}
+.kana-cell.empty:hover{transform:none;box-shadow:none}
+.kana-head{background:var(--ai);color:#fff;font-weight:600;font-size:13px;cursor:default}
+.kana-head:hover{transform:none;box-shadow:none;border-color:var(--ai)}
+.kana-section-title{font-size:18px;font-weight:600;color:var(--sumi);margin:24px 0 12px;padding-left:12px;border-left:4px solid var(--shu)}
+
+/* ========== 词汇库 ========== */
+.vocab-cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.cat-btn{
+  padding:8px 18px;border:1px solid var(--border);background:var(--card);
+  border-radius:20px;cursor:pointer;font-size:14px;color:var(--muted);
+  transition:all .2s;
+}
+.cat-btn.active{background:var(--shu);color:#fff;border-color:var(--shu)}
+.cat-btn:hover{border-color:var(--shu)}
+
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.vocab-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:18px;box-shadow:var(--shadow);transition:all .2s;position:relative;
+}
+.vocab-card:hover{box-shadow:var(--shadow-hover);border-color:var(--shu)}
+.vocab-card .vc-jp{font-size:24px;font-weight:600;color:var(--sumi)}
+.vocab-card .vc-kana{font-size:14px;color:var(--ai);margin-top:2px}
+.vocab-card .vc-romaji{font-size:12px;color:var(--muted);letter-spacing:1px}
+.vocab-card .vc-cn{font-size:15px;color:var(--text);margin-top:8px;padding-top:8px;border-top:1px dashed var(--border)}
+.vocab-card .vc-actions{display:flex;gap:8px;margin-top:10px;align-items:center}
+.speak-btn{
+  width:34px;height:34px;border-radius:50%;border:none;
+  background:var(--washi);cursor:pointer;font-size:15px;
+  display:flex;align-items:center;justify-content:center;transition:all .2s;
+  color:var(--shu);
+}
+.speak-btn:hover{background:var(--shu);color:#fff}
+.mark-btn{
+  padding:4px 12px;border:1px solid var(--border);background:var(--card);
+  border-radius:6px;cursor:pointer;font-size:12px;color:var(--muted);transition:all .2s;
+}
+.mark-btn.marked{background:var(--green);color:#fff;border-color:var(--green)}
+.vocab-card.mastered{border-color:var(--green)}
+.vocab-card.mastered::after{content:"已掌握";position:absolute;top:10px;right:12px;font-size:11px;color:var(--green);font-weight:600}
+
+/* ========== 对话 ========== */
+.scene-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.dialog-list{display:flex;flex-direction:column;gap:10px}
+.dialog-item{
+  background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:16px 20px;display:flex;align-items:flex-start;gap:14px;box-shadow:var(--shadow);
+  transition:all .2s;
+}
+.dialog-item:hover{border-color:var(--shu)}
+.dialog-item .di-speaker{
+  width:40px;height:40px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#fff;
+}
+.di-speaker.a{background:var(--shu)}
+.di-speaker.b{background:var(--ai)}
+.dialog-item .di-content{flex:1}
+.dialog-item .di-jp{font-size:17px;color:var(--sumi);font-weight:500}
+.dialog-item .di-kana{font-size:13px;color:var(--muted);margin-top:2px}
+.dialog-item .di-cn{font-size:14px;color:var(--text);margin-top:4px}
+.dialog-item .di-speak{flex-shrink:0}
+.scene-title{font-size:20px;font-weight:600;color:var(--sumi);margin-bottom:14px}
+
+/* ========== 抽认卡 ========== */
+.flashcard-box{display:flex;flex-direction:column;align-items:center;gap:20px}
+.flashcard{
+  width:100%;max-width:480px;height:300px;perspective:1200px;cursor:pointer;
+}
+.fc-inner{
+  width:100%;height:100%;position:relative;transition:transform .6s;
+  transform-style:preserve-3d;
+}
+.flashcard.flipped .fc-inner{transform:rotateY(180deg)}
+.fc-face{
+  position:absolute;width:100%;height:100%;border-radius:20px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  backface-visibility:hidden;box-shadow:var(--shadow-hover);padding:30px;
+}
+.fc-front{background:linear-gradient(135deg,var(--shu),var(--shu-light));color:#fff}
+.fc-back{background:var(--card);border:2px solid var(--shu);transform:rotateY(180deg)}
+.fc-front .fc-jp{font-size:54px;font-weight:700;margin-bottom:8px}
+.fc-front .fc-kana{font-size:18px;opacity:.9}
+.fc-front .fc-hint{position:absolute;bottom:16px;font-size:12px;opacity:.7}
+.fc-back .fc-cn{font-size:28px;font-weight:600;color:var(--sumi);margin-bottom:10px}
+.fc-back .fc-romaji{font-size:16px;color:var(--muted);letter-spacing:1px}
+.fc-back .fc-hint{position:absolute;bottom:16px;font-size:12px;color:var(--muted)}
+.fc-controls{display:flex;gap:14px;align-items:center}
+.fc-btn{
+  padding:10px 24px;border:none;border-radius:10px;cursor:pointer;
+  font-size:15px;font-weight:600;transition:all .2s;
+}
+.fc-btn.prev{background:var(--card);border:1px solid var(--border);color:var(--sumi)}
+.fc-btn.prev:hover{border-color:var(--ai);color:var(--ai)}
+.fc-btn.know{background:var(--green);color:#fff}
+.fc-btn.know:hover{filter:brightness(1.08)}
+.fc-btn.unknown{background:var(--gold);color:#fff}
+.fc-btn.unknown:hover{filter:brightness(1.08)}
+.fc-counter{font-size:14px;color:var(--muted);min-width:70px;text-align:center}
+.fc-select{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:20px}
+.fc-select button{padding:6px 16px;border:1px solid var(--border);background:var(--card);border-radius:8px;cursor:pointer;font-size:13px;color:var(--muted);transition:all .2s}
+.fc-select button.active{background:var(--ai);color:#fff;border-color:var(--ai)}
+
+/* ========== 测验 ========== */
+.quiz-start{text-align:center;padding:40px}
+.quiz-mode-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:600px;margin:0 auto}
+.quiz-mode-card{
+  background:var(--card);border:2px solid var(--border);border-radius:var(--radius);
+  padding:28px;cursor:pointer;transition:all .25s;text-align:center;
+}
+.quiz-mode-card:hover{border-color:var(--shu);transform:translateY(-3px);box-shadow:var(--shadow)}
+.quiz-mode-card .qm-icon{font-size:36px;margin-bottom:10px}
+.quiz-mode-card .qm-title{font-size:17px;font-weight:600;color:var(--sumi)}
+.quiz-mode-card .qm-desc{font-size:13px;color:var(--muted);margin-top:4px}
+
+.quiz-box{max-width:680px;margin:0 auto}
+.quiz-progress{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.quiz-progress-bar{flex:1;height:8px;background:var(--washi);border-radius:4px;margin:0 16px;overflow:hidden}
+.quiz-progress-bar span{display:block;height:100%;background:var(--shu);transition:width .4s;border-radius:4px}
+.quiz-q{background:var(--card);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:20px}
+.quiz-q .qq-text{font-size:28px;font-weight:600;color:var(--sumi);text-align:center;margin-bottom:8px}
+.quiz-q .qq-hint{text-align:center;font-size:13px;color:var(--muted);margin-bottom:24px}
+.quiz-options{display:flex;flex-direction:column;gap:10px}
+.quiz-opt{
+  padding:16px 22px;border:2px solid var(--border);background:var(--card);
+  border-radius:12px;cursor:pointer;font-size:16px;transition:all .2s;
+  display:flex;align-items:center;gap:12px;
+}
+.quiz-opt:hover{border-color:var(--shu);background:var(--washi)}
+.quiz-opt .qo-key{width:30px;height:30px;border-radius:50%;background:var(--washi);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--muted);flex-shrink:0}
+.quiz-opt.correct{border-color:var(--green);background:#e8f5e9}
+.quiz-opt.correct .qo-key{background:var(--green);color:#fff}
+.quiz-opt.wrong{border-color:#d4493f;background:#fdecea}
+.quiz-opt.wrong .qo-key{background:#d4493f;color:#fff}
+.quiz-opt.disabled{cursor:default}
+.quiz-feedback{text-align:center;padding:16px;border-radius:10px;margin-top:16px;font-weight:600;display:none}
+.quiz-feedback.show{display:block}
+.quiz-feedback.right{background:#e8f5e9;color:var(--green)}
+.quiz-feedback.wrong{background:#fdecea;color:var(--shu)}
+.quiz-result{text-align:center;padding:40px}
+.quiz-score{font-size:64px;font-weight:800;color:var(--shu);margin:16px 0}
+.quiz-msg{font-size:18px;color:var(--sumi);margin-bottom:24px}
+.btn-primary{padding:12px 32px;background:var(--shu);color:#fff;border:none;border-radius:10px;cursor:pointer;font-size:15px;font-weight:600;transition:all .2s}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-secondary{padding:12px 32px;background:var(--card);color:var(--sumi);border:1px solid var(--border);border-radius:10px;cursor:pointer;font-size:15px;font-weight:600;transition:all .2s}
+.btn-secondary:hover{border-color:var(--ai);color:var(--ai)}
+
+/* ========== 进度页 ========== */
+.progress-section{background:var(--card);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:20px}
+.progress-section h3{font-size:18px;color:var(--sumi);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.progress-row{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.progress-row .pr-label{width:120px;font-size:14px;color:var(--text);flex-shrink:0}
+.progress-row .pr-bar{flex:1;height:12px;background:var(--washi);border-radius:6px;overflow:hidden}
+.progress-row .pr-bar span{display:block;height:100%;border-radius:6px;transition:width .8s}
+.progress-row .pr-num{width:80px;text-align:right;font-size:14px;font-weight:600;color:var(--muted)}
+.progress-row .pr-num b{color:var(--sumi)}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.cal-day{aspect-ratio:1;border-radius:6px;background:var(--washi);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--muted)}
+.cal-day.studied{background:var(--shu);color:#fff;font-weight:600}
+.cal-day.today{outline:2px solid var(--ai);outline-offset:1px}
+.cal-day.empty{background:transparent}
+.reset-btn{margin-top:20px;padding:8px 20px;background:#fdecea;color:var(--shu);border:1px solid #f5c6cb;border-radius:8px;cursor:pointer;font-size:13px;transition:all .2s}
+.reset-btn:hover{background:#f8d7da}
+
+/* ========== Toast ========== */
+.toast{
+  position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(100px);
+  background:var(--sumi);color:#fff;padding:12px 28px;border-radius:10px;
+  font-size:14px;z-index:999;opacity:0;transition:all .3s;pointer-events:none;
+}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+/* ========== 响应式 ========== */
+@media(max-width:900px){
+  .dash-grid{grid-template-columns:repeat(2,1fr)}
+  .quick-grid{grid-template-columns:1fr}
+  .kana-table{grid-template-columns:repeat(6,1fr) !important}
+  .quiz-mode-grid{grid-template-columns:1fr}
+  nav ul{gap:0}
+  nav ul li a{padding:6px 10px;font-size:13px}
+}
+@media(max-width:600px){
+  .dash-grid{grid-template-columns:1fr}
+  .kana-table{grid-template-columns:repeat(4,1fr) !important}
+  .nav-wrap{padding:10px 16px}
+  main{padding:20px 16px 60px}
+  .module-title{font-size:22px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="logo" onclick="showModule('dash')">
+      <span class="seal">日</span>
+      <span>日本語学習</span>
+    </div>
+    <nav>
+      <ul>
+        <li><a class="nav-link active" data-mod="dash" onclick="showModule('dash')">仪表盘</a></li>
+        <li><a class="nav-link" data-mod="gojuon" onclick="showModule('gojuon')">五十音</a></li>
+        <li><a class="nav-link" data-mod="vocab" onclick="showModule('vocab')">词汇库</a></li>
+        <li><a class="nav-link" data-mod="dialog" onclick="showModule('dialog')">日常对话</a></li>
+        <li><a class="nav-link" data-mod="travel" onclick="showModule('travel')">旅行用语</a></li>
+        <li><a class="nav-link" data-mod="flash" onclick="showModule('flash')">抽认卡</a></li>
+        <li><a class="nav-link" data-mod="quiz" onclick="showModule('quiz')">测验</a></li>
+        <li><a class="nav-link" data-mod="progress" onclick="showModule('progress')">学习进度</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ===== 仪表盘 ===== -->
+  <section class="module active" id="mod-dash">
+    <div class="streak-banner">
+      <div class="sb-left">
+        <h3>连续学习打卡</h3>
+        <p id="streakText">坚持每天学习，日语进步看得见！がんばって！</p>
+      </div>
+      <div class="sb-right">
+        <span id="streakDays">0</span>
+        <small>天连击 🔥</small>
+      </div>
+    </div>
+
+    <div class="dash-grid" id="dashStats"></div>
+
+    <h2 class="module-title"><span class="icon">⚡</span>快速开始</h2>
+    <p class="module-sub">选择一个模块开始今天的学习</p>
+    <div class="quick-grid">
+      <div class="quick-card" onclick="showModule('gojuon')">
+        <div class="qi">あ</div>
+        <div class="qt">学习五十音</div>
+        <div class="qd">平假名・片假名・浊音</div>
+      </div>
+      <div class="quick-card" onclick="showModule('flash')">
+        <div class="qi">🎴</div>
+        <div class="qt">抽认卡复习</div>
+        <div class="qd">翻转卡片巩固记忆</div>
+      </div>
+      <div class="quick-card" onclick="showModule('quiz')">
+        <div class="qi">📝</div>
+        <div class="qt">每日测验</div>
+        <div class="qd">检测学习成果</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 五十音 ===== -->
+  <section class="module" id="mod-gojuon">
+    <h2 class="module-title"><span class="icon">あ</span>五十音图</h2>
+    <p class="module-sub">点击任意假名即可听到发音，标记已掌握的假名追踪进度</p>
+
+    <div class="kana-tabs">
+      <button class="active" onclick="switchKanaTab('hiragana',this)">平假名</button>
+      <button onclick="switchKanaTab('katakana',this)">片假名</button>
+    </div>
+    <div class="kana-controls">
+      <label><input type="checkbox" id="showRomaji" checked onchange="renderGojuon()"> 显示罗马音</label>
+      <label><input type="checkbox" id="hideMastered" onchange="renderGojuon()"> 仅看未掌握</label>
+    </div>
+    <div id="gojuonArea"></div>
+  </section>
+
+  <!-- ===== 词汇库 ===== -->
+  <section class="module" id="mod-vocab">
+    <h2 class="module-title"><span class="icon">📚</span>词汇库</h2>
+    <p class="module-sub">按场景分类的基础词汇，点击 🔊 听发音，标记已掌握的词汇</p>
+    <div class="vocab-cats" id="vocabCats"></div>
+    <div class="vocab-grid" id="vocabGrid"></div>
+  </section>
+
+  <!-- ===== 日常对话 ===== -->
+  <section class="module" id="mod-dialog">
+    <h2 class="module-title"><span class="icon">💬</span>日常对话</h2>
+    <p class="module-sub">涵盖打招呼、自我介绍、问路、点餐等高频场景，逐句可发音</p>
+    <div class="scene-tabs" id="dialogTabs"></div>
+    <div id="dialogArea"></div>
+  </section>
+
+  <!-- ===== 旅行用语 ===== -->
+  <section class="module" id="mod-travel">
+    <h2 class="module-title"><span class="icon">✈️</span>旅行用语</h2>
+    <p class="module-sub">赴日旅游必备实用短句，覆盖机场、交通、餐厅、酒店、购物、紧急情况</p>
+    <div class="scene-tabs" id="travelTabs"></div>
+    <div id="travelArea"></div>
+  </section>
+
+  <!-- ===== 抽认卡 ===== -->
+  <section class="module" id="mod-flash">
+    <h2 class="module-title"><span class="icon">🎴</span>抽认卡</h2>
+    <p class="module-sub">翻转卡片复习，点击"认识"或"再想想"记录掌握程度</p>
+    <div class="fc-select" id="fcSelect">
+      <button class="active" onclick="setFlashDeck('all',this)">全部</button>
+      <button onclick="setFlashDeck('gojuon',this)">五十音</button>
+      <button onclick="setFlashDeck('vocab',this)">词汇</button>
+      <button onclick="setFlashDeck('travel',this)">旅行用语</button>
+    </div>
+    <div class="flashcard-box">
+      <div class="flashcard" id="flashcard" onclick="flipCard()">
+        <div class="fc-inner">
+          <div class="fc-face fc-front" id="fcFront"></div>
+          <div class="fc-face fc-back" id="fcBack"></div>
+        </div>
+      </div>
+      <div class="fc-controls">
+        <button class="fc-btn prev" onclick="prevCard()">← 上一张</button>
+        <span class="fc-counter" id="fcCounter">1 / 1</span>
+        <button class="fc-btn know" onclick="markCard(true)">✓ 认识</button>
+        <button class="fc-btn unknown" onclick="markCard(false)">↻ 再想想</button>
+        <button class="fc-btn prev" onclick="nextCard()">下一张 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 测验 ===== -->
+  <section class="module" id="mod-quiz">
+    <div id="quizContainer"></div>
+  </section>
+
+  <!-- ===== 进度 ===== -->
+  <section class="module" id="mod-progress">
+    <h2 class="module-title"><span class="icon">📊</span>学习进度</h2>
+    <p class="module-sub">所有进度自动保存在浏览器本地，关闭后不会丢失</p>
+
+    <div class="progress-section">
+      <h3>🎯 各模块掌握情况</h3>
+      <div id="progressRows"></div>
+    </div>
+
+    <div class="progress-section">
+      <h3>📅 最近学习日历</h3>
+      <div class="calendar-grid" id="calendarGrid"></div>
+    </div>
+
+    <div class="progress-section">
+      <h3>🏆 测验记录</h3>
+      <div id="quizHistory"></div>
+    </div>
+
+    <button class="reset-btn" onclick="resetProgress()">⚠️ 重置所有进度</button>
+  </section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   数据：五十音图
+   ============================================================ */
+const GOJUON = {
+  // 清音 - 按行
+  seion:[
+    {row:'あ行',cols:[['あ','ア','a'],['い','イ','i'],['う','ウ','u'],['え','エ','e'],['お','オ','o']]},
+    {row:'か行',cols:[['か','カ','ka'],['き','キ','ki'],['く','ク','ku'],['け','ケ','ke'],['こ','コ','ko']]},
+    {row:'さ行',cols:[['さ','サ','sa'],['し','シ','shi'],['す','ス','su'],['せ','セ','se'],['そ','ソ','so']]},
+    {row:'た行',cols:[['た','タ','ta'],['ち','チ','chi'],['つ','ツ','tsu'],['て','テ','te'],['と','ト','to']]},
+    {row:'な行',cols:[['な','ナ','na'],['に','ニ','ni'],['ぬ','ヌ','nu'],['ね','ネ','ne'],['の','ノ','no']]},
+    {row:'は行',cols:[['は','ハ','ha'],['ひ','ヒ','hi'],['ふ','フ','fu'],['へ','ヘ','he'],['ほ','ホ','ho']]},
+    {row:'ま行',cols:[['ま','マ','ma'],['み','ミ','mi'],['む','ム','mu'],['め','メ','me'],['も','モ','mo']]},
+    {row:'や行',cols:[['や','ヤ','ya'],['','',''],['ゆ','ユ','yu'],['','',''],['よ','ヨ','yo']]},
+    {row:'ら行',cols:[['ら','ラ','ra'],['り','リ','ri'],['る','ル','ru'],['れ','レ','re'],['ろ','ロ','ro']]},
+    {row:'わ行',cols:[['わ','ワ','wa'],['ゐ','ヰ','wi'],['','',''],['ゑ','ヱ','we'],['を','ヲ','wo']]},
+    {row:'ん',cols:[['ん','ン','n'],['','',''],['','',''],['','',''],['','','']]}
+  ],
+  // 浊音・半浊音
+  dakuon:[
+    {row:'が行',cols:[['が','ガ','ga'],['ぎ','ギ','gi'],['ぐ','グ','gu'],['げ','ゲ','ge'],['ご','ゴ','go']]},
+    {row:'ざ行',cols:[['ざ','ザ','za'],['じ','ジ','ji'],['ず','ズ','zu'],['ぜ','ゼ','ze'],['ぞ','ゾ','zo']]},
+    {row:'だ行',cols:[['だ','ダ','da'],['ぢ','ヂ','ji'],['づ','ヅ','zu'],['で','デ','de'],['ど','ド','do']]},
+    {row:'ば行',cols:[['ば','バ','ba'],['び','ビ','bi'],['ぶ','ブ','bu'],['べ','ベ','be'],['ぼ','ボ','bo']]},
+    {row:'ぱ行',cols:[['ぱ','パ','pa'],['ぴ','ピ','pi'],['ぷ','プ','pu'],['ぺ','ペ','pe'],['ぽ','ポ','po']]},
+  ],
+  // 拗音
+  youon:[
+    {row:'きゃ行',cols:[['きゃ','キャ','kya'],['きゅ','キュ','kyu'],['きょ','キョ','kyo']]},
+    {row:'しゃ行',cols:[['しゃ','シャ','sha'],['しゅ','シュ','shu'],['しょ','ショ','sho']]},
+    {row:'ちゃ行',cols:[['ちゃ','チャ','cha'],['ちゅ','チュ','chu'],['ちょ','チョ','cho']]},
+    {row:'にゃ行',cols:[['にゃ','ニャ','nya'],['にゅ','ニュ','nyu'],['にょ','ニョ','nyo']]},
+    {row:'ひゃ行',cols:[['ひゃ','ヒャ','hya'],['ひゅ','ヒュ','hyu'],['ひょ','ヒョ','hyo']]},
+    {row:'みゃ行',cols:[['みゃ','ミャ','mya'],['みゅ','ミュ','myu'],['みょ','ミョ','myo']]},
+    {row:'りゃ行',cols:[['りゃ','リャ','rya'],['りゅ','リュ','ryu'],['りょ','リョ','ryo']]},
+    {row:'ぎゃ行',cols:[['ぎゃ','ギャ','gya'],['ぎゅ','ギュ','gyu'],['ぎょ','ギョ','gyo']]},
+    {row:'じゃ行',cols:[['じゃ','ジャ','ja'],['じゅ','ジュ','ju'],['じょ','ジョ','jo']]},
+    {row:'びゃ行',cols:[['びゃ','ビャ','bya'],['びゅ','ビュ','byu'],['びょ','ビョ','byo']]},
+    {row:'ぴゃ行',cols:[['ぴゃ','ピャ','pya'],['ぴゅ','ピュ','pyu'],['ぴょ','ピョ','pyo']]},
+  ]
+};
+
+/* ============================================================
+   数据：词汇库（按分类）
+   ============================================================ */
+const VOCAB = {
+  '问候寒暄':[
+    {jp:'おはようございます',kana:'',romaji:'ohayou gozaimasu',cn:'早上好（礼貌）'},
+    {jp:'こんにちは',kana:'',romaji:'konnichiwa',cn:'你好（白天）'},
+    {jp:'こんばんは',kana:'',romaji:'konbanwa',cn:'晚上好'},
+    {jp:'さようなら',kana:'',romaji:'sayounara',cn:'再见'},
+    {jp:'ありがとう',kana:'',romaji:'arigatou',cn:'谢谢'},
+    {jp:'ありがとうございます',kana:'',romaji:'arigatou gozaimasu',cn:'非常感谢（礼貌）'},
+    {jp:'すみません',kana:'',romaji:'sumimasen',cn:'对不起/不好意思'},
+    {jp:'ごめんなさい',kana:'',romaji:'gomennasai',cn:'对不起'},
+    {jp:'はじめまして',kana:'',romaji:'hajimemashite',cn:'初次见面'},
+    {jp:'よろしくおねがいします',kana:'よろしくお願いします',romaji:'yoroshiku onegaishimasu',cn:'请多关照'},
+    {jp:'おやすみなさい',kana:'',romaji:'oyasuminasai',cn:'晚安'},
+    {jp:'いただきます',kana:'',romaji:'itadakimasu',cn:'我开动了（饭前）'},
+    {jp:'ごちそうさまでした',kana:'',romaji:'gochisousama deshita',cn:'我吃好了（饭后）'},
+  ],
+  '数字':[
+    {jp:'一',kana:'いち',romaji:'ichi',cn:'1'},
+    {jp:'二',kana:'に',romaji:'ni',cn:'2'},
+    {jp:'三',kana:'さん',romaji:'san',cn:'3'},
+    {jp:'四',kana:'し/よん',romaji:'shi/yon',cn:'4'},
+    {jp:'五',kana:'ご',romaji:'go',cn:'5'},
+    {jp:'六',kana:'ろく',romaji:'roku',cn:'6'},
+    {jp:'七',kana:'なな/しち',romaji:'nana/shichi',cn:'7'},
+    {jp:'八',kana:'はち',romaji:'hachi',cn:'8'},
+    {jp:'九',kana:'きゅう/く',romaji:'kyuu/ku',cn:'9'},
+    {jp:'十',kana:'じゅう',romaji:'juu',cn:'10'},
+    {jp:'百',kana:'ひゃく',romaji:'hyaku',cn:'100'},
+    {jp:'千',kana:'せん',romaji:'sen',cn:'1000'},
+    {jp:'万',kana:'まん',romaji:'man',cn:'10000'},
+    {jp:'円',kana:'えん',romaji:'en',cn:'日元'},
+  ],
+  '时间日期':[
+    {jp:'今日',kana:'きょう',romaji:'kyou',cn:'今天'},
+    {jp:'明日',kana:'あした',romaji:'ashita',cn:'明天'},
+    {jp:'昨日',kana:'きのう',romaji:'kinou',cn:'昨天'},
+    {jp:'今',kana:'いま',romaji:'ima',cn:'现在'},
+    {jp:'朝',kana:'あさ',romaji:'asa',cn:'早上'},
+    {jp:'昼',kana:'ひる',romaji:'hiru',cn:'中午'},
+    {jp:'夜',kana:'よる',romaji:'yoru',cn:'晚上'},
+    {jp:'時間',kana:'じかん',romaji:'jikan',cn:'时间'},
+    {jp:'何時',kana:'なんじ',romaji:'nanji',cn:'几点'},
+    {jp:'月曜日',kana:'げつようび',romaji:'getsuyoubi',cn:'星期一'},
+    {jp:'火曜日',kana:'かようび',romaji:'kayoubi',cn:'星期二'},
+    {jp:'水曜日',kana:'すいようび',romaji:'suiyoubi',cn:'星期三'},
+    {jp:'木曜日',kana:'もくようび',romaji:'mokuyoubi',cn:'星期四'},
+    {jp:'金曜日',kana:'きんようび',romaji:'kinyoubi',cn:'星期五'},
+    {jp:'土曜日',kana:'どようび',romaji:'doyoubi',cn:'星期六'},
+    {jp:'日曜日',kana:'にちようび',romaji:'nichiyoubi',cn:'星期日'},
+  ],
+  '方向位置':[
+    {jp:'右',kana:'みぎ',romaji:'migi',cn:'右'},
+    {jp:'左',kana:'ひだり',romaji:'hidari',cn:'左'},
+    {jp:'前',kana:'まえ',romaji:'mae',cn:'前'},
+    {jp:'後ろ',kana:'うしろ',romaji:'ushiro',cn:'后面'},
+    {jp:'上',kana:'うえ',romaji:'ue',cn:'上'},
+    {jp:'下',kana:'した',romaji:'shita',cn:'下'},
+    {jp:'中',kana:'なか',romaji:'naka',cn:'里面'},
+    {jp:'外',kana:'そと',romaji:'soto',cn:'外面'},
+    {jp:'隣',kana:'となり',romaji:'tonari',cn:'旁边'},
+    {jp:'駅',kana:'えき',romaji:'eki',cn:'车站'},
+    {jp:'交差点',kana:'こうさてん',romaji:'kousaten',cn:'十字路口'},
+    {jp:'角',kana:'かど',romaji:'kado',cn:'角落'},
+  ],
+  '食物餐饮':[
+    {jp:'水',kana:'みず',romaji:'mizu',cn:'水'},
+    {jp:'お茶',kana:'おちゃ',romaji:'ocha',cn:'茶'},
+    {jp:'コーヒー',kana:'',romaji:'koohii',cn:'咖啡'},
+    {jp:'ご飯',kana:'ごはん',romaji:'gohan',cn:'米饭/饭'},
+    {jp:'お弁当',kana:'おべんとう',romaji:'obentou',cn:'便当'},
+    {jp:'寿司',kana:'すし',romaji:'sushi',cn:'寿司'},
+    {jp:'ラーメン',kana:'',romaji:'raamen',cn:'拉面'},
+    {jp:'肉',kana:'にく',romaji:'niku',cn:'肉'},
+    {jp:'魚',kana:'さかな',romaji:'sakana',cn:'鱼'},
+    {jp:'野菜',kana:'やさい',romaji:'yasai',cn:'蔬菜'},
+    {jp:'果物',kana:'くだもの',romaji:'kudamono',cn:'水果'},
+    {jp:'デザート',kana:'',romaji:'dezaato',cn:'甜点'},
+    {jp:'お会計',kana:'おかいけい',romaji:'okaikei',cn:'结账'},
+    {jp:'おいしい',kana:'',romaji:'oishii',cn:'好吃的'},
+  ],
+  '购物':[
+    {jp:'いくらですか',kana:'',romaji:'ikura desu ka',cn:'多少钱？'},
+    {jp:'高い',kana:'たかい',romaji:'takai',cn:'贵的/高的'},
+    {jp:'安い',kana:'やすい',romaji:'yasui',cn:'便宜的'},
+    {jp:'これ',kana:'',romaji:'kore',cn:'这个'},
+    {jp:'それ',kana:'',romaji:'sore',cn:'那个（中距离）'},
+    {jp:'あれ',kana:'',romaji:'are',cn:'那个（远距离）'},
+    {jp:'店舗',kana:'てんぽ',romaji:'tenpo',cn:'店铺'},
+    {jp:'免税',kana:'めんぜい',romaji:'menzei',cn:'免税'},
+    {jp:'袋',kana:'ふくろ',romaji:'fukuro',cn:'袋子'},
+    {jp:'領収書',kana:'りょうしゅうしょ',romaji:'ryoushuusho',cn:'收据'},
+    {jp:'クレジットカード',kana:'',romaji:'kurejitto kaado',cn:'信用卡'},
+    {jp:'現金',kana:'げんきん',romaji:'genkin',cn:'现金'},
+  ],
+  '交通':[
+    {jp:'電車',kana:'でんしゃ',romaji:'densha',cn:'电车'},
+    {jp:'地下鉄',kana:'ちかてつ',romaji:'chikatetsu',cn:'地铁'},
+    {jp:'バス',kana:'',romaji:'basu',cn:'公交车'},
+    {jp:'タクシー',kana:'',romaji:'takushii',cn:'出租车'},
+    {jp:'新幹線',kana:'しんかんせん',romaji:'shinkansen',cn:'新干线'},
+    {jp:'切符',kana:'きっぷ',romaji:'kippu',cn:'车票'},
+    {jp:'改札口',kana:'かいさつぐち',romaji:'kaisatsuguchi',cn:'检票口'},
+    {jp:'出口',kana:'でぐち',romaji:'deguchi',cn:'出口'},
+    {jp:'入口',kana:'いりぐち',romaji:'iriguchi',cn:'入口'},
+    {jp:'乗り場',kana:'のりば',romaji:'noriba',cn:'乘车处'},
+    {jp:'次の駅',kana:'つぎのえき',romaji:'tsugi no eki',cn:'下一站'},
+    {jp:'終点',kana:'しゅうてん',romaji:'shuuten',cn:'终点'},
+  ],
+  '常用形容词':[
+    {jp:'大きい',kana:'おおきい',romaji:'ookii',cn:'大的'},
+    {jp:'小さい',kana:'ちいさい',romaji:'chiisai',cn:'小的'},
+    {jp:'良い',kana:'いい/よい',romaji:'ii/yoi',cn:'好的'},
+    {jp:'悪い',kana:'わるい',romaji:'warui',cn:'坏的'},
+    {jp:'新しい',kana:'あたらしい',romaji:'atarashii',cn:'新的'},
+    {jp:'古い',kana:'ふるい',romaji:'furui',cn:'旧的'},
+    {jp:'暑い',kana:'あつい',romaji:'atsui',cn:'热的（天气）'},
+    {jp:'寒い',kana:'さむい',romaji:'samui',cn:'冷的（天气）'},
+    {jp:'面白い',kana:'おもしろい',romaji:'omoshiroi',cn:'有趣的'},
+    {jp:'難しい',kana:'むずかしい',romaji:'muzukashii',cn:'难的'},
+    {jp:'簡単',kana:'かんたん',romaji:'kantan',cn:'简单的'},
+    {jp:'便利',kana:'べんり',romaji:'benri',cn:'方便的'},
+  ],
+};
+
+/* ============================================================
+   数据：日常对话场景
+   ============================================================ */
+const DIALOGS = {
+  '打招呼':[
+    {sp:'A',jp:'こんにちは！',kana:'',romaji:'konnichiwa',cn:'你好！'},
+    {sp:'B',jp:'こんにちは！お元気ですか？',kana:'おげんきですか',romaji:'konnichiwa! ogenki desu ka',cn:'你好！最近好吗？'},
+    {sp:'A',jp:'はい、元気です。ありがとうございます。',kana:'はい、げんきです',romaji:'hai, genki desu. arigatou gozaimasu',cn:'是的，我很好。谢谢。'},
+    {sp:'B',jp:'また会いましょうね。',kana:'またあいましょうね',romaji:'mata aimashou ne',cn:'下次再见哦。'},
+  ],
+  '自我介绍':[
+    {sp:'A',jp:'はじめまして。',kana:'',romaji:'hajimemashite',cn:'初次见面。'},
+    {sp:'A',jp:'私は李と申します。',kana:'わたしはりともうします',romaji:'watashi wa ri to moushimasu',cn:'我姓李。'},
+    {sp:'B',jp:'はじめまして、田中です。',kana:'たなかです',romaji:'hajimemashite, tanaka desu',cn:'初次见面，我是田中。'},
+    {sp:'A',jp:'中国から来ました。',kana:'ちゅうごくからきました',romaji:'chuugoku kara kimashita',cn:'我从中国来。'},
+    {sp:'B',jp:'よろしくおねがいします。',kana:'よろしくお願いします',romaji:'yoroshiku onegaishimasu',cn:'请多关照。'},
+  ],
+  '问路':[
+    {sp:'A',jp:'すみません、駅はどこですか？',kana:'えきはどこですか',romaji:'sumimasen, eki wa doko desu ka',cn:'不好意思，请问车站在哪里？'},
+    {sp:'B',jp:'まっすぐ行って、右に曲がってください。',kana:'まっすぐいって、みぎにまがってください',romaji:'massugu itte, migi ni magatte kudasai',cn:'一直走，然后右转。'},
+    {sp:'A',jp:'どのくらい遠いですか？',kana:'どのくらいとおいですか',romaji:'donokurai tooi desu ka',cn:'有多远？'},
+    {sp:'B',jp:'徒歩5分ぐらいです。',kana:'とほごふんぐらいです',romaji:'toho gofun gurai desu',cn:'走路大概5分钟。'},
+    {sp:'A',jp:'ありがとうございます。',kana:'',romaji:'arigatou gozaimasu',cn:'非常感谢。'},
+  ],
+  '餐厅点餐':[
+    {sp:'A',jp:'いらっしゃいませ。',kana:'',romaji:'irasshaimase',cn:'欢迎光临。'},
+    {sp:'B',jp:'メニューをください。',kana:'',romaji:'menyuu o kudasai',cn:'请给我菜单。'},
+    {sp:'A',jp:'はい、どうぞ。',kana:'',romaji:'hai, douzo',cn:'好的，请。'},
+    {sp:'B',jp:'これとこれをおねがいします。',kana:'これとこれをお願いします',romaji:'kore to kore o onegaishimasu',cn:'请给我这个和这个。'},
+    {sp:'A',jp:'お飲み物はいかがですか？',kana:'おのみものはいかがですか',romaji:'onomimono wa ikaga desu ka',cn:'需要饮料吗？'},
+    {sp:'B',jp:'お水をください。',kana:'おみずをください',romaji:'omizu o kudasai',cn:'请给我水。'},
+    {sp:'B',jp:'お会計おねがいします。',kana:'おかいけいおねがいします',romaji:'okaikei onegaishimasu',cn:'请结账。'},
+  ],
+  '购物':[
+    {sp:'B',jp:'これ、いくらですか？',kana:'',romaji:'kore, ikura desu ka',cn:'这个多少钱？'},
+    {sp:'A',jp:'1500円です。',kana:'せんごひゃくえん',romaji:'sengohyaku en desu',cn:'1500日元。'},
+    {sp:'B',jp:'少し高いです。もっと安いのはありますか？',kana:'すこしたかいです。もっとやすいのはありますか',romaji:'sukoshi takai desu. moto yasui no wa arimasu ka',cn:'有点贵。有更便宜的吗？'},
+    {sp:'A',jp:'はい、こちらは1000円です。',kana:'せんえん',romaji:'hai, kochira wa sen en desu',cn:'有的，这个1000日元。'},
+    {sp:'B',jp:'じゃあ、これをください。',kana:'',romaji:'jaa, kore o kudasai',cn:'那我要这个。'},
+    {sp:'A',jp:'ありがとうございます。',kana:'',romaji:'arigatou gozaimasu',cn:'谢谢。'},
+  ],
+  '酒店入住':[
+    {sp:'B',jp:'チェックインおねがいします。',kana:'',romaji:'chekkuin onegaishimasu',cn:'我要办理入住。'},
+    {sp:'A',jp:'ご予約のお名前は？',kana:'ごよやくのおなまえは',romaji:'goyoyaku no onamae wa',cn:'请问预约姓名是？'},
+    {sp:'B',jp:'李です。',kana:'りです',romaji:'ri desu',cn:'姓李。'},
+    {sp:'A',jp:'はい、確認いたします。3泊ですね。',kana:'かくにんいたします。さんはくですね',romaji:'hai, kakunin itashimasu. sanhaku desu ne',cn:'好的，我确认一下。住3晚对吧。'},
+    {sp:'B',jp:'はい。朝食は何時からですか？',kana:'ちょうしょくはなんじからですか',romaji:'hai. choushoku wa nanji kara desu ka',cn:'是的。早餐几点开始？'},
+    {sp:'A',jp:'7時から9時までです。',kana:'しちじからくじまでです',romaji:'shichiji kara kuji made desu',cn:'7点到9点。'},
+  ],
+};
+
+/* ============================================================
+   数据：旅行用语
+   ============================================================ */
+const TRAVEL = {
+  '机场・海关':[
+    {jp:'パスポートを見せてください。',kana:'',romaji:'pasupooto o misete kudasai',cn:'请出示护照。'},
+    {jp:'入国の目的は何ですか？',kana:'にゅうこくのもくてきはなんですか',romaji:'nyuukoku no mokuteki wa nan desu ka',cn:'入境目的是什么？'},
+    {jp:'観光です。',kana:'かんこうです',romaji:'kankou desu',cn:'旅游观光。'},
+    {jp:'滞在期間はどのくらいですか？',kana:'たいざいきかんはどのくらいですか',romaji:'taizai kikan wa donokurai desu ka',cn:'停留多久？'},
+    {jp:'1週間です。',kana:'いっしゅうかんです',romaji:'isshuukan desu',cn:'一周。'},
+    {jp:'荷物を受け取る場所はどこですか？',kana:'にもつをうけとるばしょはどこですか',romaji:'nimotsu o uketoru basho wa doko desu ka',cn:'在哪里取行李？'},
+  ],
+  '交通出行':[
+    {jp:'この電車は新宿に行きますか？',kana:'このでんしゃはしんじゅくにいきますか',romaji:'kono densha wa shinjuku ni ikimasu ka',cn:'这趟电车去新宿吗？'},
+    {jp:'切符を1枚ください。',kana:'きっぷをいちまいください',romaji:'kippu o ichimai kudasai',cn:'请给我一张票。'},
+    {jp:'次の電車は何時ですか？',kana:'つぎのでんしゃはなんじですか',romaji:'tsugi no densha wa nanji desu ka',cn:'下一班电车几点？'},
+    {jp:'ここからどのくらいかかりますか？',kana:'',romaji:'koko kara donokurai kakarimasu ka',cn:'从这里要多久？'},
+    {jp:'乗り換えはありますか？',kana:'のりかえはありますか',romaji:'norikae wa arimasu ka',cn:'需要换乘吗？'},
+    {jp:'タクシーを呼んでください。',kana:'タクシーをよんでください',romaji:'takushii o yonde kudasai',cn:'请帮我叫出租车。'},
+    {jp:'空港までおねがいします。',kana:'くうこうまでおねがいします',romaji:'kuukou made onegaishimasu',cn:'请去机场。'},
+  ],
+  '餐厅就餐':[
+    {jp:'二人です。',kana:'ふたりです',romaji:'futari desu',cn:'两个人。'},
+    {jp:'窓際の席はありますか？',kana:'まどぎわのせきはありますか',romaji:'madogiwa no seki wa arimasu ka',cn:'有靠窗的位子吗？'},
+    {jp:'おすすめは何ですか？',kana:'おすすめはなんですか',romaji:'osusume wa nan desu ka',cn:'有什么推荐？'},
+    {jp:'これをください。',kana:'',romaji:'kore o kudasai',cn:'请给我这个。'},
+    {jp:'アレルギーがあります。',kana:'',romaji:'arerugii ga arimasu',cn:'我有过敏。'},
+    {jp:'辛くしないでください。',kana:'からくしないでください',romaji:'karaku shinaide kudasai',cn:'请不要放辣。'},
+    {jp:'お持ち帰りできますか？',kana:'おもちかえりできますか',romaji:'omochikaeri dekimasu ka',cn:'可以打包吗？'},
+    {jp:'別々にできますか？',kana:'べつべつにできますか',romaji:'betsubetsu ni dekimasu ka',cn:'可以分开结账吗？'},
+  ],
+  '酒店住宿':[
+    {jp:'チェックアウトは何時ですか？',kana:'チェックアウトはなんじですか',romaji:'chekkuauto wa nanji desu ka',cn:'退房几点？'},
+    {jp:'Wi-Fiのパスワードは何ですか？',kana:'',romaji:'waifai no pasuwaado wa nan desu ka',cn:'Wi-Fi密码是多少？'},
+    {jp:'モーニングコールおねがいします。',kana:'',romaji:'mooningu kooru onegaishimasu',cn:'请安排叫醒服务。'},
+    {jp:'荷物を預けたいです。',kana:'にもつをあずけたいです',romaji:'nimotsu o azuketai desu',cn:'我想寄存行李。'},
+    {jp:'部屋の鍵をなくしました。',kana:'へやのかぎをなくしました',romaji:'heya no kagi o nakushimashita',cn:'我弄丢了房间钥匙。'},
+    {jp:'タクシーを呼んでください。',kana:'タクシーをよんでください',romaji:'takushii o yonde kudasai',cn:'请帮我叫出租车。'},
+  ],
+  '购物退税':[
+    {jp:'免税できますか？',kana:'めんぜいできますか',romaji:'menzei dekimasu ka',cn:'可以免税吗？'},
+    {jp:'5000円以上で免税できます。',kana:'ごせんえんいじょうでめんぜいできます',romaji:'gosenen ijou de menzei dekimasu',cn:'满5000日元可以免税。'},
+    {jp:'試着できますか？',kana:'しちゃくできますか',romaji:'shichaku dekimasu ka',cn:'可以试穿吗？'},
+    {jp:'もっと大きいサイズはありますか？',kana:'もっとおおきいサイズはありますか',romaji:'motto ookii saizu wa arimasu ka',cn:'有更大尺码吗？'},
+    {jp:'別の色はありますか？',kana:'べつのいろはありますか',romaji:'betsu no iro wa arimasu ka',cn:'有别的颜色吗？'},
+    {jp:'袋をください。',kana:'ふくろをください',romaji:'fukuro o kudasai',cn:'请给我袋子。'},
+    {jp:'返品できますか？',kana:'へんぴんできますか',romaji:'henpin dekimasu ka',cn:'可以退货吗？'},
+  ],
+  '紧急情况':[
+    {jp:'助けてください！',kana:'たすけてください',romaji:'tasukete kudasai',cn:'请帮帮我！'},
+    {jp:'病院はどこですか？',kana:'びょういんはどこですか',romaji:'byouin wa doko desu ka',cn:'医院在哪里？'},
+    {jp:'気分が悪いです。',kana:'きぶんがわるいです',romaji:'kibun ga warui desu',cn:'我不舒服。'},
+    {jp:'警察を呼んでください。',kana:'けいさつをよんでください',romaji:'keisatsu o yonde kudasai',cn:'请叫警察。'},
+    {jp:'盗まれました。',kana:'ぬすまれました',romaji:'nusumaremashita',cn:'我被偷了。'},
+    {jp:'パスポートをなくしました。',kana:'パスポートをなくしました',romaji:'pasupooto o nakushimashita',cn:'我护照丢了。'},
+    {jp:'救急車を呼んでください。',kana:'きゅうきゅうしゃをよんでください',romaji:'kyuukyuusha o yonde kudasai',cn:'请叫救护车。'},
+    {jp:'中国大使館に連絡したいです。',kana:'ちゅうごくたいしかんにれんらくしたいです',romaji:'chuugoku taishikan ni renraku shitai desu',cn:'我想联系中国大使馆。'},
+  ],
+  '观光问询':[
+    {jp:'観光案内所はどこですか？',kana:'かんこうあんないじょはどこですか',romaji:'kankou annaijo wa doko desu ka',cn:'观光咨询处在哪里？'},
+    {jp:'写真を撮ってもいいですか？',kana:'しゃしんをとってもいいですか',romaji:'shashin o totte mo ii desu ka',cn:'可以拍照吗？'},
+    {jp:'入場料はいくらですか？',kana:'にゅうじょうりょうはいくらですか',romaji:'nyuujouryou wa ikura desu ka',cn:'门票多少钱？'},
+    {jp:'何時まで開いていますか？',kana:'なんじまであいていますか',romaji:'nanji made aiteimasu ka',cn:'开放到几点？'},
+    {jp:'休みは何曜日ですか？',kana:'やすみはなんようびですか',romaji:'yasumi wa nanyoubi desu ka',cn:'周几休息？'},
+    {jp:'一緒に写真を撮ってもらえませんか？',kana:'いっしょにしゃしんをとってもらえませんか',romaji:'issho ni shashin o totte moraemasen ka',cn:'能帮我拍张照吗？'},
+  ],
+};
+
+/* ============================================================
+   进度管理（localStorage）
+   ============================================================ */
+const STORE_KEY = 'nihongo_progress_v1';
+let progress = loadProgress();
+
+function loadProgress(){
+  try{
+    const d = JSON.parse(localStorage.getItem(STORE_KEY));
+    if(d) return d;
+  }catch(e){}
+  return {
+    kana:{},         // 假名掌握：{ 'あ':true, 'か':true... }
+    vocab:{},        // 词汇掌握：{ 'おはようございます':true... }
+    flashKnown:{},   // 抽认卡认识标记
+    quizHistory:[],  // 测验历史
+    studyDays:[],    // 学习日期 'YYYY-MM-DD'
+    lastVisit:null,
+  };
+}
+function saveProgress(){
+  localStorage.setItem(STORE_KEY, JSON.stringify(progress));
+}
+function todayStr(){
+  const d = new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function recordStudyDay(){
+  const t = todayStr();
+  if(!progress.studyDays.includes(t)){
+    progress.studyDays.push(t);
+    saveProgress();
+  }
+}
+function calcStreak(){
+  if(!progress.studyDays.length) return 0;
+  const days = [...progress.studyDays].sort();
+  let streak = 0;
+  let cur = new Date();
+  // 从今天或昨天开始往前数
+  const today = todayStr();
+  if(!days.includes(today)){
+    // 检查昨天
+    const y = new Date(); y.setDate(y.getDate()-1);
+    const yStr = y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');
+    if(!days.includes(yStr)) return 0;
+  }
+  let check = new Date();
+  while(true){
+    const s = check.getFullYear()+'-'+String(check.getMonth()+1).padStart(2,'0')+'-'+String(check.getDate()).padStart(2,'0');
+    if(days.includes(s)){
+      streak++;
+      check.setDate(check.getDate()-1);
+    }else{
+      break;
+    }
+  }
+  return streak;
+}
+
+/* ============================================================
+   发音功能
+   ============================================================ */
+function speak(text){
+  if(!('speechSynthesis' in window)){
+    showToast('当前浏览器不支持语音朗读');
+    return;
+  }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'ja-JP';
+  u.rate = 0.85;
+  // 尝试找日语语音
+  const voices = speechSynthesis.getVoices();
+  const jaVoice = voices.find(v=>v.lang.startsWith('ja'));
+  if(jaVoice) u.voice = jaVoice;
+  speechSynthesis.speak(u);
+}
+// 预加载语音
+if('speechSynthesis' in window){
+  speechSynthesis.onvoiceschanged = ()=>{};
+}
+
+/* ============================================================
+   Toast 提示
+   ============================================================ */
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+/* ============================================================
+   模块切换
+   ============================================================ */
+function showModule(mod){
+  document.querySelectorAll('.module').forEach(m=>m.classList.remove('active'));
+  document.getElementById('mod-'+mod).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(a=>a.classList.toggle('active', a.dataset.mod===mod));
+  recordStudyDay();
+  if(mod==='dash') renderDash();
+  if(mod==='gojuon') renderGojuon();
+  if(mod==='vocab') renderVocab();
+  if(mod==='dialog') renderDialog();
+  if(mod==='travel') renderTravel();
+  if(mod==='flash') initFlash();
+  if(mod==='quiz') renderQuizStart();
+  if(mod==='progress') renderProgress();
+  window.scrollTo(0,0);
+}
+
+/* ============================================================
+   仪表盘
+   ============================================================ */
+function renderDash(){
+  // 连续天数
+  const streak = calcStreak();
+  document.getElementById('streakDays').textContent = streak;
+
+  // 统计
+  const allKana = [];
+  GOJUON.seion.forEach(r=>r.cols.forEach(c=>{if(c[0])allKana.push(c[0]+c[1])}));
+  GOJUON.dakuon.forEach(r=>r.cols.forEach(c=>{if(c[0])allKana.push(c[0]+c[1])}));
+  GOJUON.youon.forEach(r=>r.cols.forEach(c=>{if(c[0])allKana.push(c[0]+c[1])}));
+  const kanaCount = allKana.length;
+  const kanaMastered = allKana.filter(k=>progress.kana[k]).length;
+
+  let vocabTotal = 0, vocabMastered = 0;
+  Object.values(VOCAB).forEach(arr=>{
+    arr.forEach(v=>{
+      vocabTotal++;
+      if(progress.vocab[v.jp]) vocabMastered++;
+    });
+  });
+
+  let travelTotal = 0;
+  Object.values(TRAVEL).forEach(arr=>arr.forEach(()=>travelTotal++));
+
+  const quizCount = progress.quizHistory.length;
+  const avgScore = quizCount ? Math.round(progress.quizHistory.reduce((s,h)=>s+h.score,0)/quizCount) : 0;
+
+  document.getElementById('dashStats').innerHTML = `
+    <div class="stat-card">
+      <div class="label">五十音掌握</div>
+      <div class="num">${kanaMastered}<small>/${kanaCount}</small></div>
+      <div class="bar"><span style="width:${kanaCount?kanaMastered/kanaCount*100:0}%"></span></div>
+    </div>
+    <div class="stat-card">
+      <div class="label">词汇掌握</div>
+      <div class="num">${vocabMastered}<small>/${vocabTotal}</small></div>
+      <div class="bar"><span style="width:${vocabTotal?vocabMastered/vocabTotal*100:0}%"></span></div>
+    </div>
+    <div class="stat-card">
+      <div class="label">旅行用语</div>
+      <div class="num">${travelTotal}<small> 句</small></div>
+      <div class="bar"><span style="width:100%;background:var(--ai)"></span></div>
+    </div>
+    <div class="stat-card">
+      <div class="label">测验平均分</div>
+      <div class="num">${avgScore}<small>分</small></div>
+      <div class="bar"><span style="width:${avgScore}%;background:var(--gold)"></span></div>
+    </div>
+  `;
+}
+
+/* ============================================================
+   五十音图渲染
+   ============================================================ */
+let kanaTab = 'hiragana';
+function switchKanaTab(tab,btn){
+  kanaTab = tab;
+  document.querySelectorAll('.kana-tabs button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderGojuon();
+}
+function renderGojuon(){
+  const showRomaji = document.getElementById('showRomaji').checked;
+  const hideMastered = document.getElementById('hideMastered').checked;
+  const idx = kanaTab==='hiragana' ? 0 : 1;
+  const area = document.getElementById('gojuonArea');
+  let html = '';
+
+  function renderTable(data, title){
+    html += `<div class="kana-section-title">${title}</div>`;
+    html += `<div class="kana-table" style="grid-template-columns:repeat(5,1fr)">`;
+    data.forEach(row=>{
+      row.cols.forEach(c=>{
+        if(!c[0]){
+          html += `<div class="kana-cell empty"></div>`;
+        }else{
+          const key = c[0]+c[1];
+          const mastered = progress.kana[key];
+          if(hideMastered && mastered){ html += `<div class="kana-cell empty"></div>`; return; }
+          html += `<div class="kana-cell ${mastered?'mastered':''}" onclick="onKanaClick('${key}','${c[idx]}','${c[2]}',this)">
+            <div class="kc-main">${c[idx]}</div>
+            ${showRomaji?`<div class="kc-sub">${c[2]}</div>`:''}
+          </div>`;
+        }
+      });
+    });
+    html += `</div>`;
+  }
+
+  renderTable(GOJUON.seion, '清音（せいおん）');
+  renderTable(GOJUON.dakuon, '浊音・半浊音（だくおん・はんだくおん）');
+  // 拗音是3列
+  html += `<div class="kana-section-title">拗音（ようおん）</div>`;
+  html += `<div class="kana-table" style="grid-template-columns:repeat(3,1fr)">`;
+  GOJUON.youon.forEach(row=>{
+    row.cols.forEach(c=>{
+      const key = c[0]+c[1];
+      const mastered = progress.kana[key];
+      if(hideMastered && mastered){ return; }
+      html += `<div class="kana-cell ${mastered?'mastered':''}" onclick="onKanaClick('${key}','${c[idx]}','${c[2]}',this)">
+        <div class="kc-main">${c[idx]}</div>
+        ${showRomaji?`<div class="kc-sub">${c[2]}</div>`:''}
+      </div>`;
+    });
+  });
+  html += `</div>`;
+
+  area.innerHTML = html;
+}
+function onKanaClick(key, char, romaji, el){
+  speak(char);
+  // 双击标记掌握
+  if(el._lastClick && Date.now()-el._lastClick < 400){
+    progress.kana[key] = !progress.kana[key];
+    saveProgress();
+    renderGojuon();
+    showToast(progress.kana[key]?'已标记掌握 ✓':'已取消标记');
+  }
+  el._lastClick = Date.now();
+  // 提示
+  if(!el._hinted){
+    el._hinted = true;
+    setTimeout(()=>{
+      showToast('双击可标记为已掌握');
+    },500);
+  }
+}
+
+/* ============================================================
+   词汇库
+   ============================================================ */
+let vocabCat = '问候寒暄';
+function renderVocab(){
+  const cats = Object.keys(VOCAB);
+  document.getElementById('vocabCats').innerHTML = cats.map(c=>
+    `<button class="cat-btn ${c===vocabCat?'active':''}" onclick="vocabCat='${c}';renderVocab()">${c}</button>`
+  ).join('');
+  const list = VOCAB[vocabCat];
+  document.getElementById('vocabGrid').innerHTML = list.map(v=>{
+    const mastered = progress.vocab[v.jp];
+    return `<div class="vocab-card ${mastered?'mastered':''}">
+      <div class="vc-jp">${v.jp}</div>
+      ${v.kana?`<div class="vc-kana">${v.kana}</div>`:''}
+      <div class="vc-romaji">${v.romaji}</div>
+      <div class="vc-cn">${v.cn}</div>
+      <div class="vc-actions">
+        <button class="speak-btn" onclick="speak('${v.jp.replace(/'/g,"\\'")}')">🔊</button>
+        <button class="mark-btn ${mastered?'marked':''}" onclick="toggleVocab('${v.jp.replace(/'/g,"\\'")}',this)">${mastered?'已掌握':'标记掌握'}</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+function toggleVocab(jp,btn){
+  progress.vocab[jp] = !progress.vocab[jp];
+  saveProgress();
+  renderVocab();
+  showToast(progress.vocab[jp]?'已标记掌握 ✓':'已取消标记');
+}
+
+/* ============================================================
+   日常对话
+   ============================================================ */
+let dialogScene = '打招呼';
+function renderDialog(){
+  const scenes = Object.keys(DIALOGS);
+  document.getElementById('dialogTabs').innerHTML = scenes.map(s=>
+    `<button class="cat-btn ${s===dialogScene?'active':''}" onclick="dialogScene='${s}';renderDialog()">${s}</button>`
+  ).join('');
+  const list = DIALOGS[dialogScene];
+  document.getElementById('dialogArea').innerHTML = `
+    <div class="scene-title">🎬 ${dialogScene}</div>
+    <div class="dialog-list">
+      ${list.map(d=>`
+        <div class="dialog-item">
+          <div class="di-speaker ${d.sp.toLowerCase()}">${d.sp}</div>
+          <div class="di-content">
+            <div class="di-jp">${d.jp}</div>
+            ${d.kana?`<div class="di-kana">${d.kana}</div>`:''}
+            <div class="di-cn">${d.cn}</div>
+          </div>
+          <button class="speak-btn di-speak" onclick="speak('${d.jp.replace(/'/g,"\\'")}')">🔊</button>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+/* ============================================================
+   旅行用语
+   ============================================================ */
+let travelScene = '机场・海关';
+function renderTravel(){
+  const scenes = Object.keys(TRAVEL);
+  document.getElementById('travelTabs').innerHTML = scenes.map(s=>
+    `<button class="cat-btn ${s===travelScene?'active':''}" onclick="travelScene='${s}';renderTravel()">${s}</button>`
+  ).join('');
+  const list = TRAVEL[travelScene];
+  document.getElementById('travelArea').innerHTML = `
+    <div class="scene-title">✈️ ${travelScene}</div>
+    <div class="dialog-list">
+      ${list.map(d=>`
+        <div class="dialog-item">
+          <div class="di-speaker b">💬</div>
+          <div class="di-content">
+            <div class="di-jp">${d.jp}</div>
+            ${d.kana?`<div class="di-kana">${d.kana}</div>`:''}
+            <div class="vc-romaji" style="margin-top:2px">${d.romaji}</div>
+            <div class="di-cn">${d.cn}</div>
+          </div>
+          <button class="speak-btn di-speak" onclick="speak('${d.jp.replace(/'/g,"\\'")}')">🔊</button>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+/* ============================================================
+   抽认卡
+   ============================================================ */
+let flashDeck = 'all';
+let flashCards = [];
+let flashIdx = 0;
+function setFlashDeck(deck,btn){
+  flashDeck = deck;
+  document.querySelectorAll('#fcSelect button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  initFlash();
+}
+function buildFlashCards(){
+  const cards = [];
+  if(flashDeck==='all' || flashDeck==='gojuon'){
+    const idx = 0;
+    GOJUON.seion.forEach(r=>r.cols.forEach(c=>{if(c[0])cards.push({front:c[0],sub:c[1],back:c[2],type:'kana'})}));
+    GOJUON.dakuon.forEach(r=>r.cols.forEach(c=>{if(c[0])cards.push({front:c[0],sub:c[1],back:c[2],type:'kana'})}));
+    GOJUON.youon.forEach(r=>r.cols.forEach(c=>{if(c[0])cards.push({front:c[0],sub:c[1],back:c[2],type:'kana'})}));
+  }
+  if(flashDeck==='all' || flashDeck==='vocab'){
+    Object.values(VOCAB).forEach(arr=>arr.forEach(v=>{
+      cards.push({front:v.jp,sub:v.kana||v.romaji,back:v.cn,type:'vocab'});
+    }));
+  }
+  if(flashDeck==='all' || flashDeck==='travel'){
+    Object.values(TRAVEL).forEach(arr=>arr.forEach(v=>{
+      cards.push({front:v.jp,sub:v.romaji,back:v.cn,type:'travel'});
+    }));
+  }
+  // 打乱
+  for(let i=cards.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [cards[i],cards[j]]=[cards[j],cards[i]];
+  }
+  return cards;
+}
+function initFlash(){
+  flashCards = buildFlashCards();
+  flashIdx = 0;
+  if(flashCards.length) showFlashCard();
+}
+function showFlashCard(){
+  if(!flashCards.length) return;
+  const c = flashCards[flashIdx];
+  document.getElementById('flashcard').classList.remove('flipped');
+  document.getElementById('fcFront').innerHTML = `
+    <div class="fc-jp">${c.front}</div>
+    ${c.sub?`<div class="fc-kana">${c.sub}</div>`:''}
+    <div class="fc-hint">点击卡片翻转</div>
+  `;
+  document.getElementById('fcBack').innerHTML = `
+    <div class="fc-cn">${c.back}</div>
+    <div class="fc-romaji">${c.sub||''}</div>
+    <div class="fc-hint">🔊 点击朗读</div>
+  `;
+  document.getElementById('fcCounter').textContent = `${flashIdx+1} / ${flashCards.length}`;
+}
+function flipCard(){
+  const fc = document.getElementById('flashcard');
+  fc.classList.toggle('flipped');
+  if(fc.classList.contains('flipped')){
+    speak(flashCards[flashIdx].front);
+  }
+}
+function nextCard(){
+  flashIdx = (flashIdx+1) % flashCards.length;
+  showFlashCard();
+}
+function prevCard(){
+  flashIdx = (flashIdx-1+flashCards.length) % flashCards.length;
+  showFlashCard();
+}
+function markCard(known){
+  const c = flashCards[flashIdx];
+  const key = c.front;
+  progress.flashKnown[key] = known;
+  saveProgress();
+  if(known){
+    showToast('记住了！继续加油 ✓');
+  }else{
+    showToast('稍后再复习这张卡');
+  }
+  nextCard();
+}
+
+/* ============================================================
+   测验
+   ============================================================ */
+let quizState = null;
+function renderQuizStart(){
+  document.getElementById('quizContainer').innerHTML = `
+    <h2 class="module-title"><span class="icon">📝</span>每日测验</h2>
+    <p class="module-sub">选择测验模式，检测你的学习成果</p>
+    <div class="quiz-start">
+      <div class="quiz-mode-grid">
+        <div class="quiz-mode-card" onclick="startQuiz('jp2cn')">
+          <div class="qm-icon">🇯🇵➜🇨🇳</div>
+          <div class="qm-title">看日语选中文</div>
+          <div class="qm-desc">看日语单词选出正确中文意思</div>
+        </div>
+        <div class="quiz-mode-card" onclick="startQuiz('cn2jp')">
+          <div class="qm-icon">🇨🇳➜🇯🇵</div>
+          <div class="qm-title">看中文选日语</div>
+          <div class="qm-desc">看中文意思选出对应日语</div>
+        </div>
+        <div class="quiz-mode-card" onclick="startQuiz('listen')">
+          <div class="qm-icon">🔊➜🇨🇳</div>
+          <div class="qm-title">听音选意</div>
+          <div class="qm-desc">听日语发音选出正确中文</div>
+        </div>
+        <div class="quiz-mode-card" onclick="startQuiz('kana')">
+          <div class="qm-icon">あ➜a</div>
+          <div class="qm-title">假名选罗马音</div>
+          <div class="qm-desc">看假名选出对应罗马音</div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+function buildQuizPool(mode){
+  const pool = [];
+  if(mode==='kana'){
+    GOJUON.seion.forEach(r=>r.cols.forEach(c=>{if(c[0])pool.push({q:c[0],hint:'请选择正确的罗马音',a:c[2],type:'kana'})}));
+    GOJUON.dakuon.forEach(r=>r.cols.forEach(c=>{if(c[0])pool.push({q:c[0],hint:'请选择正确的罗马音',a:c[2],type:'kana'})}));
+    GOJUON.youon.forEach(r=>r.cols.forEach(c=>{if(c[0])pool.push({q:c[0],hint:'请选择正确的罗马音',a:c[2],type:'kana'})}));
+  }else{
+    Object.values(VOCAB).forEach(arr=>arr.forEach(v=>{
+      pool.push({q:v.jp,hint:v.kana||v.romaji,a:v.cn,speak:v.jp,type:'vocab'});
+    }));
+    Object.values(TRAVEL).forEach(arr=>arr.forEach(v=>{
+      pool.push({q:v.jp,hint:v.romaji,a:v.cn,speak:v.jp,type:'travel'});
+    }));
+  }
+  return pool;
+}
+function startQuiz(mode){
+  const pool = buildQuizPool(mode);
+  // 打乱并取10题
+  for(let i=pool.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [pool[i],pool[j]]=[pool[j],pool[i]];
+  }
+  const questions = pool.slice(0,10).map(item=>{
+    // 生成4个选项
+    const distractors = pool.filter(p=>p.a!==item.a).sort(()=>Math.random()-0.5).slice(0,3);
+    const opts = [item, ...distractors].map(p=>p.a);
+    // 打乱选项
+    for(let i=opts.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [opts[i],opts[j]]=[opts[j],opts[i]];
+    }
+    return {item, opts, answer:item.a, speak:item.speak||item.q};
+  });
+  quizState = {mode, questions, idx:0, correct:0, answered:false};
+  renderQuizQuestion();
+}
+function renderQuizQuestion(){
+  const q = quizState.questions[quizState.idx];
+  const total = quizState.questions.length;
+  const pct = (quizState.idx/total)*100;
+  let qDisplay = '';
+  if(quizState.mode==='listen'){
+    qDisplay = `<div class="qq-text">🔊</div><div class="qq-hint">点击下方按钮听发音，选出正确意思</div>
+      <div style="text-align:center;margin-bottom:20px"><button class="speak-btn" style="width:50px;height:50px;font-size:22px" onclick="speak('${q.speak.replace(/'/g,"\\'")}')">🔊</button></div>`;
+  }else{
+    qDisplay = `<div class="qq-text">${q.item.q}</div><div class="qq-hint">${q.item.hint||''}</div>`;
+    if(quizState.mode!=='kana' && quizState.mode!=='listen'){
+      qDisplay += `<div style="text-align:center;margin-bottom:16px"><button class="speak-btn" style="width:40px;height:40px" onclick="speak('${q.speak.replace(/'/g,"\\'")}')">🔊</button></div>`;
+    }
+  }
+  document.getElementById('quizContainer').innerHTML = `
+    <h2 class="module-title"><span class="icon">📝</span>测验中</h2>
+    <div class="quiz-box">
+      <div class="quiz-progress">
+        <span style="font-size:14px;color:var(--muted)">第 ${quizState.idx+1} / ${total} 题</span>
+        <div class="quiz-progress-bar"><span style="width:${pct}%"></span></div>
+        <span style="font-size:14px;color:var(--green);font-weight:600">✓ ${quizState.correct}</span>
+      </div>
+      <div class="quiz-q">
+        ${qDisplay}
+        <div class="quiz-options" id="quizOpts">
+          ${q.opts.map((o,i)=>`
+            <div class="quiz-opt" onclick="answerQuiz(${i})">
+              <span class="qo-key">${String.fromCharCode(65+i)}</span>
+              <span>${o}</span>
+            </div>
+          `).join('')}
+        </div>
+        <div class="quiz-feedback" id="quizFeedback"></div>
+      </div>
+    </div>
+  `;
+}
+function answerQuiz(optIdx){
+  if(quizState.answered) return;
+  quizState.answered = true;
+  const q = quizState.questions[quizState.idx];
+  const opts = document.querySelectorAll('#quizOpts .quiz-opt');
+  opts.forEach(o=>o.classList.add('disabled'));
+  const correctIdx = q.opts.indexOf(q.answer);
+  const fb = document.getElementById('quizFeedback');
+  if(optIdx===correctIdx){
+    opts[optIdx].classList.add('correct');
+    quizState.correct++;
+    fb.className = 'quiz-feedback show right';
+    fb.textContent = '✓ 回答正确！';
+  }else{
+    opts[optIdx].classList.add('wrong');
+    opts[correctIdx].classList.add('correct');
+    fb.className = 'quiz-feedback show wrong';
+    fb.textContent = `✗ 正确答案：${q.answer}`;
+  }
+  setTimeout(()=>{
+    quizState.idx++;
+    quizState.answered = false;
+    if(quizState.idx >= quizState.questions.length){
+      showQuizResult();
+    }else{
+      renderQuizQuestion();
+    }
+  },1600);
+}
+function showQuizResult(){
+  const total = quizState.questions.length;
+  const score = Math.round(quizState.correct/total*100);
+  // 保存记录
+  progress.quizHistory.push({date:todayStr(), score, correct:quizState.correct, total, mode:quizState.mode});
+  if(progress.quizHistory.length>50) progress.quizHistory.shift();
+  saveProgress();
+
+  let msg, emoji;
+  if(score>=90){msg='太棒了！你已经掌握得很好了！';emoji='🏆'}
+  else if(score>=70){msg='不错！再练习一下会更熟练。';emoji='👍'}
+  else if(score>=50){msg='继续努力，多复习就能进步！';emoji='💪'}
+  else{msg='别灰心，多看几遍词汇再来挑战！';emoji='📚'}
+
+  document.getElementById('quizContainer').innerHTML = `
+    <div class="quiz-result">
+      <div style="font-size:64px">${emoji}</div>
+      <div class="quiz-score">${score}<span style="font-size:28px">分</span></div>
+      <div class="quiz-msg">${msg}</div>
+      <div style="color:var(--muted);margin-bottom:28px">答对 ${quizState.correct} / ${total} 题</div>
+      <div style="display:flex;gap:12px;justify-content:center">
+        <button class="btn-primary" onclick="startQuiz('${quizState.mode}')">再考一次</button>
+        <button class="btn-secondary" onclick="renderQuizStart()">换种模式</button>
+      </div>
+    </div>
+  `;
+}
+
+/* ============================================================
+   进度页
+   ============================================================ */
+function renderProgress(){
+  // 各模块
+  const allKana = [];
+  GOJUON.seion.forEach(r=>r.cols.forEach(c=>{if(c[0])allKana.push(c[0]+c[1])}));
+  GOJUON.dakuon.forEach(r=>r.cols.forEach(c=>{if(c[0])allKana.push(c[0]+c[1])}));
+  GOJUON.youon.forEach(r=>r.cols.forEach(c=>{if(c[0])allKana.push(c[0]+c[1])}));
+  const kanaMastered = allKana.filter(k=>progress.kana[k]).length;
+
+  let vocabTotal=0, vocabMastered=0;
+  Object.values(VOCAB).forEach(arr=>arr.forEach(v=>{vocabTotal++; if(progress.vocab[v.jp])vocabMastered++}));
+
+  let travelTotal=0;
+  Object.values(TRAVEL).forEach(arr=>arr.forEach(()=>travelTotal++));
+
+  const flashKnown = Object.values(progress.flashKnown).filter(Boolean).length;
+  const flashTotal = allKana.length + vocabTotal + travelTotal;
+
+  const quizCount = progress.quizHistory.length;
+  const avgScore = quizCount?Math.round(progress.quizHistory.reduce((s,h)=>s+h.score,0)/quizCount):0;
+
+  function bar(pct,color){
+    return `<div class="pr-bar"><span style="width:${pct}%;background:${color}"></span></div>`;
+  }
+  document.getElementById('progressRows').innerHTML = `
+    <div class="progress-row">
+      <span class="pr-label">五十音图</span>
+      ${bar(kanaMastered/allKana.length*100,'var(--shu)')}
+      <span class="pr-num"><b>${kanaMastered}</b>/${allKana.length}</span>
+    </div>
+    <div class="progress-row">
+      <span class="pr-label">基础词汇</span>
+      ${bar(vocabMastered/vocabTotal*100,'var(--ai)')}
+      <span class="pr-num"><b>${vocabMastered}</b>/${vocabTotal}</span>
+    </div>
+    <div class="progress-row">
+      <span class="pr-label">旅行用语</span>
+      ${bar(100,'var(--green)')}
+      <span class="pr-num"><b>${travelTotal}</b>句</span>
+    </div>
+    <div class="progress-row">
+      <span class="pr-label">抽认卡复习</span>
+      ${bar(flashTotal?flashKnown/flashTotal*100:0,'var(--gold)')}
+      <span class="pr-num"><b>${flashKnown}</b>/${flashTotal}</span>
+    </div>
+    <div class="progress-row">
+      <span class="pr-label">测验平均分</span>
+      ${bar(avgScore,'var(--shu-light)')}
+      <span class="pr-num"><b>${avgScore}</b>分</span>
+    </div>
+  `;
+
+  // 日历（最近30天）
+  const today = new Date();
+  const days = [];
+  for(let i=29;i>=0;i--){
+    const d = new Date(today); d.setDate(d.getDate()-i);
+    const s = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    days.push({s, studied:progress.studyDays.includes(s), isToday:i===0, dow:d.getDay()});
+  }
+  const weekLabels = ['日','一','二','三','四','五','六'];
+  let calHTML = weekLabels.map(w=>`<div class="cal-day" style="background:var(--ai);color:#fff;font-weight:600">${w}</div>`).join('');
+  // 前置空格对齐
+  const firstDay = days[0];
+  const firstDow = new Date(firstDay.s).getDay();
+  for(let i=0;i<firstDow;i++) calHTML += `<div class="cal-day empty"></div>`;
+  days.forEach(d=>{
+    const date = new Date(d.s).getDate();
+    calHTML += `<div class="cal-day ${d.studied?'studied':''} ${d.isToday?'today':''}">${date}</div>`;
+  });
+  document.getElementById('calendarGrid').innerHTML = calHTML;
+
+  // 测验历史
+  if(quizCount===0){
+    document.getElementById('quizHistory').innerHTML = `<p style="color:var(--muted)">还没有测验记录，去测验模块挑战一下吧！</p>`;
+  }else{
+    const modeNames = {jp2cn:'看日选中',cn2jp:'看中选日',listen:'听音选意',kana:'假名罗马音'};
+    document.getElementById('quizHistory').innerHTML = `
+      <table style="width:100%;border-collapse:collapse;font-size:14px">
+        <thead><tr style="border-bottom:2px solid var(--border)">
+          <th style="text-align:left;padding:8px">日期</th>
+          <th style="text-align:left;padding:8px">模式</th>
+          <th style="text-align:center;padding:8px">得分</th>
+          <th style="text-align:center;padding:8px">正确/总数</th>
+        </tr></thead>
+        <tbody>
+          ${progress.quizHistory.slice().reverse().slice(0,15).map(h=>`
+            <tr style="border-bottom:1px solid var(--border)">
+              <td style="padding:8px">${h.date}</td>
+              <td style="padding:8px">${modeNames[h.mode]||h.mode}</td>
+              <td style="padding:8px;text-align:center;font-weight:700;color:${h.score>=80?'var(--green)':h.score>=60?'var(--gold)':'var(--shu)'}">${h.score}分</td>
+              <td style="padding:8px;text-align:center">${h.correct}/${h.total}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    `;
+  }
+}
+function resetProgress(){
+  if(confirm('确定要重置所有学习进度吗？此操作不可恢复。')){
+    progress = loadProgress();
+    Object.keys(progress).forEach(k=>{
+      if(typeof progress[k]==='object'&&!Array.isArray(progress[k])) progress[k]={};
+      else if(Array.isArray(progress[k])) progress[k]=[];
+    });
+    progress.studyDays=[];
+    progress.quizHistory=[];
+    saveProgress();
+    renderProgress();
+    showToast('进度已重置');
+  }
+}
+
+/* ============================================================
+   初始化
+   ============================================================ */
+// 确保语音可用
+function initVoices(){
+  if('speechSynthesis' in window){
+    speechSynthesis.getVoices();
+  }
+}
+initVoices();
+recordStudyDay();
+renderDash();
+</script>
+</body>
+</html>
